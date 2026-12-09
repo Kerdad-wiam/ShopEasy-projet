@@ -15,6 +15,7 @@ const productsSlice = createSlice({
     builder
       .addCase(fetchProducts.pending, (s) => {
         s.status = "loading";
+        s.error = null;
       })
       .addCase(fetchProducts.fulfilled, (s, a) => {
         s.status = "succeeded";
