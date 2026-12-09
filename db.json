@@ -150,5 +150,240 @@
     "image": "",
     "categoryId": 2
   }
-]
+],
+
+"orders": [
+    {
+      "id": 1,
+      "client": "Salma Benjelloun",
+      "adresse": "12 rue Ibn Sina, Maarif, Casablanca",
+      "lignes": [
+        {
+          "id": 1,
+          "nom": "Éclat Rubis",
+          "prix": 70,
+          "quantite": 2
+        },
+        {
+          "id": 9,
+          "nom": "Bonbons Rubis & Framboise",
+          "prix": 80,
+          "quantite": 1
+        }
+      ],
+      "total": 220,
+      "statut": "en attente",
+      "date": "2026-12-09T10:15:00"
+    },
+    {
+      "id": 2,
+      "client": "Youssef El Amrani",
+      "adresse": "45 avenue Hassan II, Rabat",
+      "lignes": [
+        {
+          "id": 2,
+          "nom": "Dubaï Intense",
+          "prix": 75,
+          "quantite": 1
+        }
+      ],
+      "total": 75,
+      "statut": "en attente",
+      "date": "2026-12-08T18:40:00"
+    },
+    {
+      "id": 3,
+      "client": "Imane Tazi",
+      "adresse": "8 rue des Orangers, Gauthier, Casablanca",
+      "lignes": [
+        {
+          "id": 3,
+          "nom": "Caramel Signature",
+          "prix": 70,
+          "quantite": 1
+        },
+        {
+          "id": 4,
+          "nom": "Noir Absolu & Noisette",
+          "prix": 65,
+          "quantite": 1
+        },
+        {
+          "id": 12,
+          "nom": "Bonbons Caramel & Fleur de Sel",
+          "prix": 80,
+          "quantite": 2
+        }
+      ],
+      "total": 295,
+      "statut": "expédiée",
+      "date": "2026-12-07T09:20:00"
+    },
+    {
+      "id": 4,
+      "client": "Omar Alaoui",
+      "adresse": "27 boulevard Zerktouni, Casablanca",
+      "lignes": [
+        {
+          "id": 10,
+          "nom": "Bonbons Pistache Royale",
+          "prix": 80,
+          "quantite": 3
+        }
+      ],
+      "total": 240,
+      "statut": "livrée",
+      "date": "2026-12-05T14:05:00"
+    },
+    {
+      "id": 5,
+      "client": "Khadija Bennani",
+      "adresse": "3 résidence Les Jasmins, Agdal, Rabat",
+      "lignes": [
+        {
+          "id": 6,
+          "nom": "Figue Royale & Miel",
+          "prix": 78,
+          "quantite": 1
+        },
+        {
+          "id": 14,
+          "nom": "Bonbons Rose & Litchi",
+          "prix": 85,
+          "quantite": 1
+        }
+      ],
+      "total": 163,
+      "statut": "livrée",
+      "date": "2026-12-04T11:30:00"
+    },
+    {
+      "id": 6,
+      "client": "Mehdi Chraibi",
+      "adresse": "19 rue Moulay Youssef, Marrakech",
+      "lignes": [
+        {
+          "id": 5,
+          "nom": "Orange Confite & Amande",
+          "prix": 72,
+          "quantite": 2
+        },
+        {
+          "id": 7,
+          "nom": "Café Arabica & Cardamome",
+          "prix": 70,
+          "quantite": 1
+        },
+        {
+          "id": 11,
+          "nom": "Bonbons Noir & Noisette",
+          "prix": 80,
+          "quantite": 1
+        }
+      ],
+      "total": 294,
+      "statut": "expédiée",
+      "date": "2026-12-06T16:50:00"
+    },
+    {
+      "id": 7,
+      "client": "Hajar Lahlou",
+      "adresse": "60 avenue Mohammed V, Tanger",
+      "lignes": [
+        {
+          "id": 13,
+          "nom": "Bonbons Vanille Bleue & Tonka",
+          "prix": 85,
+          "quantite": 2
+        }
+      ],
+      "total": 170,
+      "statut": "en attente",
+      "date": "2026-12-09T08:05:00"
+    },
+    {
+      "id": 8,
+      "client": "Anas Fassi",
+      "adresse": "14 rue Allal Ben Abdellah, Fès",
+      "lignes": [
+        {
+          "id": 8,
+          "nom": "Vanille & Pécan",
+          "prix": 75,
+          "quantite": 1
+        },
+        {
+          "id": 15,
+          "nom": "Bonbons Yuzu & Matcha",
+          "prix": 85,
+          "quantite": 1
+        },
+        {
+          "id": 16,
+          "nom": "Bonbons Passion & Mangue",
+          "prix": 80,
+          "quantite": 1
+        }
+      ],
+      "total": 240,
+      "statut": "livrée",
+      "date": "2026-12-02T13:10:00"
+    },
+    {
+      "id": 9,
+      "client": "Nada Kettani",
+      "adresse": "22 rue Tahar Sebti, Racine, Casablanca",
+      "lignes": [
+        {
+          "id": 1,
+          "nom": "Éclat Rubis",
+          "prix": 70,
+          "quantite": 1
+        },
+        {
+          "id": 2,
+          "nom": "Dubaï Intense",
+          "prix": 75,
+          "quantite": 1
+        },
+        {
+          "id": 3,
+          "nom": "Caramel Signature",
+          "prix": 70,
+          "quantite": 1
+        }
+      ],
+      "total": 215,
+      "statut": "expédiée",
+      "date": "2026-12-08T10:45:00"
+    },
+    {
+      "id": 10,
+      "client": "Reda Berrada",
+      "adresse": "5 avenue des FAR, Agadir",
+      "lignes": [
+        {
+          "id": 9,
+          "nom": "Bonbons Rubis & Framboise",
+          "prix": 80,
+          "quantite": 2
+        },
+        {
+          "id": 10,
+          "nom": "Bonbons Pistache Royale",
+          "prix": 80,
+          "quantite": 1
+        },
+        {
+          "id": 12,
+          "nom": "Bonbons Caramel & Fleur de Sel",
+          "prix": 80,
+          "quantite": 1
+        }
+      ],
+      "total": 320,
+      "statut": "en attente",
+      "date": "2026-12-09T12:00:00"
+    }
+  ]
 }
