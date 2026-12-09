@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../../services/api";
+import api from "../../api/axios";
 
 //Affichage d'un message en cas d'erreur réseau
 const getErrorMessage = (error) => {
