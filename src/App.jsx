@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import {
   getProducts,
   getCategories
-} from "./services/productService";
+} from "./features/products/productsSlice";
 
 function App() {
   const [products, setProducts] = useState([]);
