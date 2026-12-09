@@ -1,0 +1,100 @@
+
+{
+  "categories": [
+    { "id": 1, "nom": "Tablettes" },
+    { "id": 2, "nom": "Bonbons chocolatés" }
+  
+  ],
+  "products": [
+    {
+      "id": 1,
+      "nom": "éclat rubis",
+      "description": "Chocolat noir 70%, ganache framboise et éclats d'or",
+      "prix": 45,
+      "stock": 25,
+      "image": "",
+      "categoryId": 1
+    },
+    {
+      "id": 2,
+      "nom": "dubai intense",
+      "description": "chocolat au lait, crème pistache et fadaïf croustillant",
+      "prix": 35,
+      "stock": 30,
+      "image": "",
+      "categoryId": 1
+    },
+    {
+      "id": 3,
+      "nom": "caramel signature",
+      "description": "tablette marbée, coeur caramel au beurre salé",
+      "prix": 40,
+      "stock": 20,
+      "image": "",
+      "categoryId": 1
+    },
+    {
+      "id": 4,
+      "nom": "noir absolu noisette",
+      "description": "chocolat noir 85%, praliné noisette intese",
+      "prix": 65,
+      "stock": 15,
+      "image": "",
+      "categoryId": 1
+    },
+    {
+      "id": 5,
+      "nom": "orange confite amande",
+      "description": "chocolat noir 70%, gelée d'orange sanguine et marzipan",
+      "prix": 75,
+      "stock": 18,
+      "image": "",
+      "categoryId": 1
+    },
+    {
+      "id": 6,
+      "nom": "Bonbons rubis framboise",
+      "description": "bonbons chocolat noir, ganach framboise et or 24 carats.",
+      "prix": 55,
+      "stock": 22,
+      "image": "",
+      "categoryId": 2
+    },
+    {
+      "id": 7,
+      "nom": "bonbons pistache royale",
+      "description": "bonbons chocolat au lit, praliné pistache royal",
+      "prix": 50,
+      "stock": 17,
+      "image": "",
+      "categoryId": 2
+    },
+    {
+      "id": 8,
+      "nom": "bonbons noir noisette",
+      "description": "bonbons chocolat noir 85%, gianduja noisette torréfiée.",
+      "prix": 180,
+      "stock": 12,
+      "image": "",
+      "categoryId": 2
+    },
+    {
+      "id": 9,
+      "nom": "bonbons caramel fleur de sel",
+      "description": "bonbons chocolat marbré, coeur caramel au beurre salé.",
+      "prix": 60,
+      "stock": 14,
+      "image": "",
+      "categoryId": 2
+    },
+    {
+      "id": 10,
+      "nom": "bonbons rose litchi",
+      "description": "bonbons chocolat rubis, ganache rose de damas et lithci.",
+      "prix": 90,
+      "stock": 10,
+      "image": "",
+      "categoryId": 2
+    }
+  ]
+}
