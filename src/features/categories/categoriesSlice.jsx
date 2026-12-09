@@ -1,0 +1,59 @@
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import api from "../../services/api";
+
+export const fetchCategories = createAsyncThunk(
+  "categories/fetch",
+  async () => (await api.get("/categories")).data
+);
+
+export const addCategory = createAsyncThunk(
+  "categories/add",
+  async (category) => (await api.post("/categories", category)).data
+);
+
+export const updateCategory = createAsyncThunk(
+  "categories/update",
+  async (category) =>
+    (await api.put(`/categories/${category.id}`, category)).data
+);
+
+export const deleteCategory = createAsyncThunk(
+  "categories/delete",
+  async (id) => {
+    await api.delete(`/categories/${id}`);
+    return id;
+  }
+);
+
+const categoriesSlice = createSlice({
+  name: "categories",
+  initialState: { list: [], status: "idle", error: null },
+  reducers: {},
+  extraReducers: (builder) => {
+
+    builder
+      .addCase(fetchCategories.pending, (s) => {
+        s.status = "loading";
+        s.error = null;
+      })
+      .addCase(fetchCategories.fulfilled, (s, a) => {
+        s.status = "succeeded";
+        s.list = a.payload;
+      })
+      .addCase(fetchCategories.rejected, (s, a) => {
+        s.status = "failed";
+        s.error = a.error.message;
+      })
+      .addCase(addCategory.fulfilled, (s, a) => {
+        s.list.push(a.payload);
+      })
+      .addCase(updateCategory.fulfilled, (s, a) => {
+        s.list = s.list.map((c) => (c.id === a.payload.id ? a.payload : c));
+      })
+      .addCase(deleteCategory.fulfilled, (s, a) => {
+        s.list = s.list.filter((c) => c.id !== a.payload);
+      });
+  },
+});
+
+export default categoriesSlice.reducer;
