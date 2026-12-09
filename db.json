@@ -95,6 +95,15 @@
       "stock": 10,
       "image": "",
       "categoryId": 2
+    },
+     {
+      "id": 11,
+      "nom": "figue royale miel",
+      "description": "chocolat au lait, compotée de figue et miel sauvage",
+      "prix": ,
+      "stock": 25,
+      "image": "",
+      "categoryId": 1
     }
   ]
 }
