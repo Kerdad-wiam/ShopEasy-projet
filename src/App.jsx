@@ -7,14 +7,20 @@ import AdminCategories from "./pages/admin/AdminCategories";
 import AdminOrders from "./pages/admin/AdminOrders";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProductDetails from "./pages/ProductDetails";
+import { useState } from "react";
+import CartDrawer from "./components/cartDrawer";
 
 export default function App() {
+const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <>
-      <Header onCartClick={() => { }} />
+      <Header onCartClick={() => setIsCartOpen(true)} /> 
       <Routes>
+        
         <Route path="/" element={<Catalog />} />
-        <Route path="/produits/:id" element={<ProductDetails />} />
+        <Route path="/produits/:id" element={<ProductDetails />}
+        
+         />
 
         {/* //Admin */}
         <Route path="/admin" element={<AdminLayout />}>
@@ -41,6 +47,10 @@ export default function App() {
         {/* //404 */}
         <Route path="*" element={<h2>404</h2>} />
       </Routes>
+      <CartDrawer
+  isOpen={isCartOpen}
+  onClose={() => setIsCartOpen(false)}
+/>
     </>
   );
 }
