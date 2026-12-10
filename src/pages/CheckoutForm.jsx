@@ -73,13 +73,13 @@ const handleReset = () => {
 
   try {
     await dispatch(
-      addOrder({
-        nom: form.nom,
-        telephone: form.telephone,
-        adresse: form.adresse,
-        items: items,
-        total: total,
-      })
+     addOrder({
+  client: form.nom,
+  telephone: form.telephone,
+  adresse: form.adresse,
+  lignes: items,
+  total: total,
+})
     ).unwrap();
 setClientName(form.nom);
     dispatch(clearCart());

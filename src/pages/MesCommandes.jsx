@@ -16,9 +16,8 @@ export default function MesCommandes() {
   }, [status, dispatch]);
 
   const myOrders = list.filter(
-    (order) => order.nom === clientName
-  );
-
+  (order) => (order.client || order.nom) === clientName
+);
   const handleCancel = (id) => {
     if (window.confirm("Voulez-vous annuler cette commande ?")) {
       dispatch(deleteOrder(id));
