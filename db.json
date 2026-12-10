@@ -405,6 +405,6 @@
       "date": "2026-12-10",
       "id": "nm8GJT5vCKU"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
+  
 }
