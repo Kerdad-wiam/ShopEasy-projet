@@ -20,6 +20,11 @@ export const deleteProduct = createAsyncThunk("products/delete", async (id) => {
   return id;
 });
 
+export const patchStock = createAsyncThunk(
+  "products/patchStock",
+  async ({ id, stock }) => (await api.patch(`/products/${id}`, { stock })).data
+);
+
 const productsSlice = createSlice({
   name: "products",
   initialState: { list: [], status: "idle", error: null },
@@ -38,7 +43,15 @@ const productsSlice = createSlice({
       .addCase(deleteProduct.fulfilled, (s, a) => {
         s.list = s.list.filter((p) => String(p.id) !== String(a.payload));
       })
-      .addCase(deleteProduct.rejected, (s, a) => { s.error = getErrorMessage(a.error); });
+      .addCase(deleteProduct.rejected, (s, a) => { s.error = getErrorMessage(a.error); 
+      })
+      .addCase(patchStock.fulfilled, (s, a) => {
+        s.list = s.list.map((p) => (String(p.id) === String(a.payload.id) ? a.payload : p));
+      })
+      .addCase(patchStock.rejected, (s, a) => { s.error = getErrorMessage(a.error); });
+
+
+      
   },
 });
 
