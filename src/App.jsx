@@ -1,15 +1,53 @@
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Catalog from "./pages/catalog";
+import AdminLayout from "./components/AdminLayout";
+import AdminProducts from "./pages/admin/AdminProducts";
+import AdminCategories from "./pages/admin/AdminCategories";
+import AdminOrders from "./pages/admin/AdminOrders";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ProductDetails from "./pages/ProductDetails";
 
 export default function App() {
   return (
     <>
-      <Header onCartClick={() => {}} />
+      <Header onCartClick={() => { }} />
       <Routes>
         <Route path="/" element={<Catalog />} />
+        <Route path="/produits/:id" element={<ProductDetails />} />
+
+        {/* //Admin */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<p>Tableau de bord (à venir)</p>} />
+          <Route path="produits" element={<AdminProducts />} />
+          <Route path="categories" element={<AdminCategories />} />
+          <Route path="commandes" element={<AdminOrders />} />
+          
+        </Route>
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<p>Tableau de bord (à venir)</p>} />
+          <Route path="produits" element={<AdminProducts />} />
+          <Route path="categories" element={<AdminCategories />} />
+          <Route path="commandes" element={<AdminOrders />} />
+        </Route>
+
+        {/* //404 */}
         <Route path="*" element={<h2>404</h2>} />
       </Routes>
     </>
   );
 }
+
+
+
+
+
+
+
