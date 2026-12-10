@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { clearCart } from "../features/cart/cartSlice";
 import CartItem from "./cartItems";
 import { selectCartTotal } from "../features/cart/cartSlice";
+import { Link } from "react-router-dom";
 
 export default function CartDrawer({ isOpen, onClose }) {
   const dispatch = useDispatch();
@@ -28,6 +29,9 @@ export default function CartDrawer({ isOpen, onClose }) {
             ))}
 
             <h3>Total : {total.toFixed(2)} DH</h3>
+            <Link to="/commande" onClick={onClose}>
+  <button>Passer la commande</button>
+</Link>
 
             <button onClick={() => dispatch(clearCart())}>
               Vider le panier

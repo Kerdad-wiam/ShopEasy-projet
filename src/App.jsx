@@ -9,13 +9,14 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ProductDetails from "./pages/ProductDetails";
 import { useState } from "react";
 import CartDrawer from "./components/cartDrawer";
+import CheckoutForm from "./pages/CheckoutForm";
 export default function App() {
 const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <>
       <Header onCartClick={() => setIsCartOpen(true)} /> 
       <Routes>
-        
+        <Route path="/commande" element={<CheckoutForm />} />
         <Route path="/" element={<Catalog />} />
         <Route path="/produits/:id" element={<ProductDetails />}
         

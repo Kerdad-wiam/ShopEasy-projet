@@ -6,6 +6,7 @@ import { addOrder } from "../features/orders/ordersSlice";
 import { clearCart } from "../features/cart/cartSlice";
 
 export default function CheckoutForm() {
+const dispatch = useDispatch();
   const items = useSelector((state) => state.cart.items);
 
   const [form, setForm] = useState({
@@ -50,24 +51,39 @@ export default function CheckoutForm() {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+const handleReset = () => {
+  setForm({
+    nom: "",
+    telephone: "",
+    adresse: "",
+  });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  setErrors({});
+  setValidated(false);
+};
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (validateForm()) {
-      setValidated(true);
-    }
-  };
+  if (!validateForm()) return;
 
-  const handleReset = () => {
-    setForm({
-      nom: "",
-      telephone: "",
-      adresse: "",
-    });
-    setErrors({});
-    setValidated(false);
-  };
+  try {
+    await dispatch(
+      addOrder({
+        nom: form.nom,
+        telephone: form.telephone,
+        adresse: form.adresse,
+        items: items,
+        total: total,
+      })
+    ).unwrap();
+
+    dispatch(clearCart());
+    handleReset();
+    setValidated(true);
+  } catch (error) {
+    console.error("Erreur lors de la commande :", error);
+  }
+};
 
   return (
     <div className="checkout-container">
