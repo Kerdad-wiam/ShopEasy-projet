@@ -4,8 +4,8 @@ function AdminLayout() {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
-        <h2 className="admin-logo">ShopEasy</h2>
-        <p className="admin-subtitle">Chocolaterie · Espace admin</p>
+        <h2 className="admin-logo">Veloura</h2>
+        <p className="admin-subtitle">Espace admin</p>
 
         <nav>
           <NavLink to="/admin" end>Tableau de bord</NavLink>
