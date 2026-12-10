@@ -100,7 +100,7 @@ function ProductFormInner({ product }) {
 
     try {
       await dispatch(isEdit ? updateProduct(data) : addProduct(data)).unwrap();
-      navigate("/admin/products");
+      navigate("/admin/produits");
     } catch (err) {
       setSubmitError(getErrorMessage(err));
     }
@@ -141,7 +141,7 @@ function ProductFormInner({ product }) {
 
       <button type="submit">{isEdit ? "Modifier" : "Ajouter"}</button>
       <button type="button" onClick={handleReset}>Réinitialiser</button>
-      <button type="button" onClick={() => navigate("/admin/products")}>Annuler</button>
+      <button type="button" onClick={() => navigate("/admin/produits")}>Annuler</button>
     </form>
   );
 }

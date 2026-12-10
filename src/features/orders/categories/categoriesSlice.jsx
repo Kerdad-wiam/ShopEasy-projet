@@ -52,13 +52,13 @@ const categoriesSlice = createSlice({
       s.error = getErrorMessage(a.error);
     })
     .addCase(updateCategory.fulfilled, (s, a) => {
-      s.list = s.list.map((c) => (c.id === a.payload.id ? a.payload : c));
+      s.list = s.list.map((c) => String(c.id )=== String(a.payload.id) ? a.payload : c);
     })
     .addCase(updateCategory.rejected, (s, a) => {
       s.error = getErrorMessage(a.error);
     })
     .addCase(deleteCategory.fulfilled, (s, a) => {
-      s.list = s.list.filter((c) => c.id !== a.payload);
+      s.list = s.list.filter((c) => String(c.id )!== String(a.payload));
     })
     .addCase(deleteCategory.rejected, (s, a) => {
       s.error = getErrorMessage(a.error);

@@ -47,8 +47,7 @@ function AdminProducts() {
                       dispatch(deleteProduct(p.id));
                     }
                   }}
-                >
-                  Supprimer
+                >Supprimer
                 </button>
               </td>
             </tr>
