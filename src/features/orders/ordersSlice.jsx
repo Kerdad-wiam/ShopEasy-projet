@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../../api/axios";
+import { getErrorMessage } from "../../api/errors";
 
 export const fetchOrders = createAsyncThunk(
   "orders/fetch",
@@ -43,20 +44,19 @@ const ordersSlice = createSlice({
       })
       .addCase(fetchOrders.rejected, (s, a) => {
         s.status = "failed";
-
-        s.error = a.error.message;
+        s.error = getErrorMessage(a.error);
       })
       .addCase(updateOrderStatus.fulfilled, (s, a) => {
         s.list = s.list.map((o) => String(o.id) === String(a.payload.id) ? a.payload : o);
       })
-      
+
       .addCase(addOrder.fulfilled, (s, a) => {
         s.list.push(a.payload);
       })
       .addCase(deleteOrder.fulfilled, (s, a) => {
         s.list = s.list.filter((o) => o.id !== a.payload);
       });
-      
+
   },
 });
 

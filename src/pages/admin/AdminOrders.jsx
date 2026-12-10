@@ -12,11 +12,13 @@ function AdminOrders() {
   }, [dispatch]);
 
   if (status === "loading") return <p>Chargement...</p>;
-  if (status === "failed") return <p>Erreur réseau : {error}</p>;
 
   return (
     <div>
       <h1>Commandes</h1>
+      {status === "failed" && (
+        <p style={{ color: "red" }}>Erreur réseau : {error}</p>
+      )}
       <OrderTable orders={orders} />
     </div>
   );
