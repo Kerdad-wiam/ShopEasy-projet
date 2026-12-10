@@ -2,15 +2,13 @@
 import { useSelector, useDispatch } from "react-redux";
 import { clearCart } from "../features/cart/cartSlice";
 import CartItem from "./cartItems";
+import { selectCartTotal } from "../features/cart/cartSlice";
 
 export default function CartDrawer({ isOpen, onClose }) {
   const dispatch = useDispatch();
   const items = useSelector((state) => state.cart.items);
 
-  const total = items.reduce(
-    (sum, item) => sum + Number(item.prix) * item.quantite,
-    0
-  );
+ const total = useSelector(selectCartTotal);
 
   if (!isOpen) return null;
 

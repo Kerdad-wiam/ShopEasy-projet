@@ -2,11 +2,10 @@ import { Link, NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeContext";
+import { selectCartCount } from "../features/cart/cartSlice";
 
 export default function Header({ onCartClick }) {
-  const count = useSelector((s) =>
-    s.cart.items.reduce((sum, i) => sum + i.quantite, 0)
-  );
+  const count = useSelector(selectCartCount);
 const { theme, toggleTheme } = useContext(ThemeContext);
   return (
     <header className="header">

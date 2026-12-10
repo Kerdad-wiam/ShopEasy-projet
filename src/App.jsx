@@ -9,7 +9,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ProductDetails from "./pages/ProductDetails";
 import { useState } from "react";
 import CartDrawer from "./components/cartDrawer";
-
 export default function App() {
 const [isCartOpen, setIsCartOpen] = useState(false);
   return (
