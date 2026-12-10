@@ -22,6 +22,7 @@ function AdminProducts() {
   return (
     <div>
       <h1>Chocolats</h1>
+      {error && status !== "failed" && <p className="text-danger">Erreur : {error}</p>}
       <table className="admin-table">
         <thead>
           <tr>
