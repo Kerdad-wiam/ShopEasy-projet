@@ -5,6 +5,7 @@ import AdminLayout from "./components/AdminLayout";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminCategories from "./pages/admin/AdminCategories";
 import AdminOrders from "./pages/admin/AdminOrders";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   return (
@@ -12,10 +13,23 @@ export default function App() {
       <Header onCartClick={() => { }} />
       <Routes>
         <Route path="/" element={<Catalog />} />
-        
-        
+
+
         {/* //Admin */}
         <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<p>Tableau de bord (à venir)</p>} />
+          <Route path="produits" element={<AdminProducts />} />
+          <Route path="categories" element={<AdminCategories />} />
+          <Route path="commandes" element={<AdminOrders />} />
+        </Route>
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<p>Tableau de bord (à venir)</p>} />
           <Route path="produits" element={<AdminProducts />} />
           <Route path="categories" element={<AdminCategories />} />
@@ -28,6 +42,8 @@ export default function App() {
     </>
   );
 }
+
+
 
 
 
