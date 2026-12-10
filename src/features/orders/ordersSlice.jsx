@@ -49,6 +49,7 @@ const ordersSlice = createSlice({
       .addCase(updateOrderStatus.fulfilled, (s, a) => {
         s.list = s.list.map((o) => (o.id === a.payload.id ? a.payload : o));
       })
+      
       .addCase(addOrder.fulfilled, (s, a) => {
         s.list.push(a.payload);
       })
