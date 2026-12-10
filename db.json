@@ -387,6 +387,29 @@
       "total": 320,
       "statut": "en attente",
       "date": "2026-12-09T12:00:00"
+    },
+    {
+      "nom": "wiam kerdad",
+      "telephone": "0663176026",
+      "adresse": "0000",
+      "items": [
+        {
+          "id": "1",
+          "nom": "éclat rubis",
+          "prix": 243,
+          "quantite": 2
+        },
+        {
+          "id": "16",
+          "nom": "bonbons passion & mangue",
+          "prix": 228,
+          "quantite": 1
+        }
+      ],
+      "total": 714,
+      "statut": "en attente",
+      "date": "2026-12-10",
+      "id": "nm8GJT5vCKU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
