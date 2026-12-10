@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../features/products/productsSlice";
-import { fetchCategories } from "../../features/categories/categoriesSlice";
+import { fetchCategories } from "../../features/orders/categories/categoriesSlice";
 
 function AdminProducts() {
   const dispatch = useDispatch();
