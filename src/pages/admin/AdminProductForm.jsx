@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   fetchProducts,
   addProduct,
@@ -18,27 +18,60 @@ const empty = {
   categoryId: "",
 };
 
+// Transforme un produit du store en valeurs de formulaire
+// (categoryId en string pour le <select>)
+const toForm = (product) =>
+  product ? { ...product, categoryId: String(product.categoryId) } : empty;
+
+/* ------------------------------------------------------------------ */
+/* Composant 1 : charge les données et décide quoi afficher            */
+/* ------------------------------------------------------------------ */
 function AdminProductForm() {
   const { id } = useParams();
   const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const { list, status } = useSelector((s) => s.products);
-  const categories = useSelector((s) => s.categories.list);
-  const product = list.find((p) => String(p.id) === id);
-
-  const [form, setForm] = useState(empty);
-  const [errors, setErrors] = useState({});
-  const [submitError, setSubmitError] = useState(null);
+  const product = id ? list.find((p) => String(p.id) === id) : undefined;
 
   useEffect(() => {
     if (status === "idle") dispatch(fetchProducts());
     dispatch(fetchCategories());
   }, [dispatch, status]);
-/* eslint-disable react-hooks/set-state-in-effect */ 
-  useEffect(() => {
-    if (product) setForm({ ...product, categoryId: String(product.categoryId) });
-  }, [product]);
+
+  // Mode modification : il faut attendre que le produit soit disponible
+  if (id && !product) {
+    if (status === "idle" || status === "loading") {
+      return <p>Chargement...</p>;
+    }
+    if (status === "failed") {
+      return <p className="text-danger">Impossible de charger les produits.</p>;
+    }
+    return (
+      <div>
+        <h1>Produit introuvable</h1>
+        <p>Aucun produit ne correspond à l'identifiant « {id} ».</p>
+        <Link to="/admin/produits">Retour à la liste des produits</Link>
+      </div>
+    );
+  }
+
+  // key => si l'id change, le formulaire est reconstruit avec les bonnes valeurs
+  return <ProductFormInner key={id ?? "new"} product={product} />;
+}
+
+/* ------------------------------------------------------------------ */
+/* Composant 2 : le formulaire (création + modification)               */
+/* ------------------------------------------------------------------ */
+function ProductFormInner({ product }) {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const isEdit = Boolean(product);
+  const categories = useSelector((s) => s.categories.list);
+
+  const [form, setForm] = useState(() => toForm(product));
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState(null);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -66,7 +99,7 @@ function AdminProductForm() {
     };
 
     try {
-      await dispatch(id ? updateProduct(data) : addProduct(data)).unwrap();
+      await dispatch(isEdit ? updateProduct(data) : addProduct(data)).unwrap();
       navigate("/admin/products");
     } catch (err) {
       setSubmitError(getErrorMessage(err));
@@ -74,16 +107,14 @@ function AdminProductForm() {
   };
 
   const handleReset = () => {
-    setForm(
-      product ? { ...product, categoryId: String(product.categoryId) } : empty
-    );
+    setForm(toForm(product));
     setErrors({});
     setSubmitError(null);
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <h1>{id ? "Modifier le produit" : "Ajouter un produit"}</h1>
+      <h1>{isEdit ? "Modifier le produit" : "Ajouter un produit"}</h1>
 
       <input name="nom" value={form.nom} onChange={handleChange} placeholder="Nom" />
       {errors.nom && <small className="text-danger">{errors.nom}</small>}
@@ -108,7 +139,7 @@ function AdminProductForm() {
 
       {submitError && <p className="text-danger">Erreur : {submitError}</p>}
 
-      <button type="submit">{id ? "Modifier" : "Ajouter"}</button>
+      <button type="submit">{isEdit ? "Modifier" : "Ajouter"}</button>
       <button type="button" onClick={handleReset}>Réinitialiser</button>
       <button type="button" onClick={() => navigate("/admin/products")}>Annuler</button>
     </form>
