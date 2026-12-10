@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchOrders } from "../../features/orders/ordersSlice";
+import OrderTable from "../../components/OrderTable";
 
 function AdminOrders() {
   const dispatch = useDispatch();
@@ -16,25 +17,7 @@ function AdminOrders() {
   return (
     <div>
       <h1>Commandes</h1>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>N°</th><th>Client</th><th>Date</th><th>Articles</th><th>Total</th><th>Statut</th>
-          </tr>
-        </thead>
-        <tbody>
-          {orders.map(o => (
-            <tr key={o.id}>
-              <td>{o.id}</td>
-              <td>{o.client}</td>
-              <td>{o.date}</td>
-              <td>{o.lignes?.length ?? 0}</td>
-              <td>{o.total} DH</td>
-              <td>{o.statut}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <OrderTable orders={orders} />
     </div>
   );
 }
