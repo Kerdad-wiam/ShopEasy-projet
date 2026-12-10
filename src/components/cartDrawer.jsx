@@ -1,0 +1,42 @@
+
+import { useSelector, useDispatch } from "react-redux";
+import { clearCart } from "../features/cart/cartSlice";
+import CartItem from "./cartItems";
+
+export default function CartDrawer({ isOpen, onClose }) {
+  const dispatch = useDispatch();
+  const items = useSelector((state) => state.cart.items);
+
+  const total = items.reduce(
+    (sum, item) => sum + Number(item.prix) * item.quantite,
+    0
+  );
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="cart-overlay" onClick={onClose}>
+      <aside className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose}>Fermer ✕</button>
+
+        <h2>Mon panier</h2>
+
+        {items.length === 0 ? (
+          <p>Votre panier est vide.</p>
+        ) : (
+          <>
+            {items.map((item) => (
+              <CartItem key={item.id} item={item} />
+            ))}
+
+            <h3>Total : {total.toFixed(2)} DH</h3>
+
+            <button onClick={() => dispatch(clearCart())}>
+              Vider le panier
+            </button>
+          </>
+        )}
+      </aside>
+    </div>
+  );
+}
