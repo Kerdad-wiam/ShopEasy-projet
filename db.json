@@ -404,6 +404,23 @@
       "statut": "en attente",
       "date": "2026-12-10",
       "id": "nm8GJT5vCKU"
+    },
+    {
+      "client": "Safae FARDOUS",
+      "telephone": "0658611377",
+      "adresse": ".....",
+      "lignes": [
+        {
+          "id": "1",
+          "nom": "éclat rubis",
+          "prix": 243,
+          "quantite": 2
+        }
+      ],
+      "total": 486,
+      "statut": "en attente",
+      "date": "2026-12-10",
+      "id": "Xs8tk4OQe8g"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
