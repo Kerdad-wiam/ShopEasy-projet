@@ -4,6 +4,7 @@ import Catalog from "./pages/catalog";
 import AdminLayout from "./components/AdminLayout";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminCategories from "./pages/admin/AdminCategories";
+import AdminProductForm from "./pages/admin/AdminProductForm";
 import AdminOrders from "./pages/admin/AdminOrders";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProductDetails from "./pages/ProductDetails";
@@ -11,25 +12,18 @@ import { useState } from "react";
 import CartDrawer from "./components/cartDrawer";
 import CheckoutForm from "./pages/CheckoutForm";
 export default function App() {
-const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <>
-      <Header onCartClick={() => setIsCartOpen(true)} /> 
+      <Header onCartClick={() => setIsCartOpen(true)} />
       <Routes>
         <Route path="/commande" element={<CheckoutForm />} />
         <Route path="/" element={<Catalog />} />
         <Route path="/produits/:id" element={<ProductDetails />}
-        
-         />
 
-        {/* //Admin */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<p>Tableau de bord (à venir)</p>} />
-          <Route path="produits" element={<AdminProducts />} />
-          <Route path="categories" element={<AdminCategories />} />
-          <Route path="commandes" element={<AdminOrders />} />
-          
-        </Route>
+        />
+
+        {/* Admin */}
         <Route
           path="/admin"
           element={
@@ -40,6 +34,8 @@ const [isCartOpen, setIsCartOpen] = useState(false);
         >
           <Route index element={<p>Tableau de bord (à venir)</p>} />
           <Route path="produits" element={<AdminProducts />} />
+          <Route path="produits/ajout" element={<AdminProductForm />} />
+          <Route path="produits/:id/edit" element={<AdminProductForm />} />
           <Route path="categories" element={<AdminCategories />} />
           <Route path="commandes" element={<AdminOrders />} />
         </Route>
@@ -48,9 +44,9 @@ const [isCartOpen, setIsCartOpen] = useState(false);
         <Route path="*" element={<h2>404</h2>} />
       </Routes>
       <CartDrawer
-  isOpen={isCartOpen}
-  onClose={() => setIsCartOpen(false)}
-/>
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+      />
     </>
   );
 }
