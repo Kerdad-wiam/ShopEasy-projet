@@ -5,7 +5,7 @@ import {
   addCategory,
   updateCategory,
   deleteCategory,
-} from "../../features/categories/categoriesSlice";
+} from "../../features/orders/categories/categoriesSlice";
 import CategoryForm from "../../components/CategoryForm";
 
 function AdminCategories() {
