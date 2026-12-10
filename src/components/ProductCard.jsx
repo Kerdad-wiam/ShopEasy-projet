@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
         <p>{product.description}</p>
       </div>
       <div className="card-footer">
-        <span className="price">${Number(product.prix).toFixed(2)}</span>
+        <span className="price">dh{Number(product.prix).toFixed(2)}</span>
         <button
           className="add-btn"
           disabled={product.stock === 0}

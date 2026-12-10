@@ -10,7 +10,7 @@
     "id": 1,
     "nom": "éclat rubis",
     "description": "Chocolat noir 70%, ganache framboise et éclats d'or.",
-    "prix": 24,
+    "prix": 243,
     "stock": 25,
     "image": "./public/images/eclat rubis.jpg",
     "categoryId": 1
@@ -19,7 +19,7 @@
     "id": 2,
     "nom": "dubai intense",
     "description": "Chocolat au lait, crème pistache et kadaïf croustillant.",
-    "prix": 26,
+    "prix": 226,
     "stock": 30,
     "image": "./public/images/dubai intense.jpg",
     "categoryId": 1
@@ -28,7 +28,7 @@
     "id": 3,
     "nom": "caramel signature",
     "description": "Tablette marbrée, cœur caramel au beurre salé.",
-    "prix": 24,
+    "prix": 224,
     "stock": 20,
     "image": "./public/images/caramel signature.jpg",
     "categoryId": 1
@@ -37,7 +37,7 @@
     "id": 4,
     "nom": "noir absolu & noisette",
     "description": "Chocolat noir 85%, praliné noisette intense.",
-    "prix": 22,
+    "prix": 220,
     "stock": 25,
     "image": "./public/images/noir absolu noisette.jpg",
     "categoryId": 1
@@ -46,7 +46,7 @@
     "id": 5,
     "nom": "orange confite & amande",
     "description": "Chocolat noir 72%, zeste d'orange sanguine et marzipan.",
-    "prix": 25,
+    "prix": 225,
     "stock": 20,
     "image": "./public/images/orange confite amande.jpg",
     "categoryId": 1
@@ -55,7 +55,7 @@
     "id": 6,
     "nom": "figue royale & miel",
     "description": "Chocolat au lait, compotée de figue et miel sauvage.",
-    "prix": 27,
+    "prix": 227,
     "stock": 15,
     "image": "./public/images/figue royale miel.jpg",
     "categoryId": 1
@@ -64,7 +64,7 @@
     "id": 7,
     "nom": "café arabica & cardamome",
     "description": "Chocolat noir au lait, ganache espresso et cardamome.",
-    "prix": 24,
+    "prix": 224,
     "stock": 20,
     "image": "./public/images/café arabica cardamome.jpg",
     "categoryId": 1
@@ -73,7 +73,7 @@
     "id": 8,
     "nom": "vanille & pécan",
     "description": "Chocolat blond caramélisé, ganache vanillée de Madagascar.",
-    "prix": 26,
+    "prix": 226,
     "stock": 20,
     "image": "./public/images/vanille pécan.jpg",
     "categoryId": 1
@@ -82,7 +82,7 @@
     "id": 9,
     "nom": "bonbons rubis & framboise",
     "description": "Bonbons chocolat noir, ganache framboise et or 24 carats.",
-    "prix": 28,
+    "prix": 228,
     "stock": 15,
     "image": "./public/images/bonbons rubis & framboise.jpg",
     "categoryId": 2
@@ -91,7 +91,7 @@
     "id": 10,
     "nom": "bonbons pistache royale",
     "description": "Bonbons chocolat au lait, praliné pistache royal.",
-    "prix": 28,
+    "prix": 228,
     "stock": 15,
     "image": "./public/images/bonbons pistache royale.jpg",
     "categoryId": 2
@@ -100,7 +100,7 @@
     "id": 11,
     "nom": "bonbons noir & noisette",
     "description": "Bonbons chocolat noir 85%, gianduja noisette torréfiée.",
-    "prix": 28,
+    "prix": 228,
     "stock": 20,
     "image": "./public/images/bonbons noir & noisette.jpg",
     "categoryId": 2
@@ -109,7 +109,7 @@
     "id": 12,
     "nom": "bonbons caramel & fleur de sel",
     "description": "Bonbons chocolat marbré, cœur caramel au beurre salé.",
-    "prix": 28,
+    "prix": 228,
     "stock": 15,
     "image": "./public/images/bonbons caramel & fleur de sel.jpg",
     "categoryId": 2
@@ -118,7 +118,7 @@
     "id": 13,
     "nom": "bonbons vanille bleue & tonka",
     "description": "Bonbons chocolat noir 70%, praliné vanille et fève tonka.",
-    "prix": 29,
+    "prix": 229,
     "stock": 15,
     "image": "./public/images/bonbons vanille bleue & tonka.jpg",
     "categoryId": 2
@@ -127,7 +127,7 @@
     "id": 14,
     "nom": "bonbons rose & litchi",
     "description": "Bonbons chocolat rubis, ganache rose de Damas et litchi.",
-    "prix": 29,
+    "prix": 229,
     "stock": 15,
     "image": "./public/images/bonbons rose & litchi.jpg",
     "categoryId": 2
@@ -136,7 +136,7 @@
     "id": 15,
     "nom": "bonbons yuzu & matcha",
     "description": "Bonbons pyramide, ganache yuzu et matcha céramonié.",
-    "prix": 29,
+    "prix": 229,
     "stock": 15,
     "image": "./public/images/bonbons yuzu & matcha.jpg",
     "categoryId": 2
@@ -145,7 +145,7 @@
     "id": 16,
     "nom": "bonbons passion & mangue",
     "description": "Bonbons chocolat au lait, cœur caramel passion-mangue.",
-    "prix": 28,
+    "prix": 228,
     "stock": 15,
     "image": "./public/images/bonbons passion & mangue.jpg",
     "categoryId": 2

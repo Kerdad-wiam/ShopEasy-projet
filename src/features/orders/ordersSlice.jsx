@@ -12,7 +12,20 @@ export const updateOrderStatus = createAsyncThunk(
     (await api.patch(`/orders/${id}`, { statut })).data
 );
 
-// Wiam : addOrder (POST) et deleteOrder (DELETE) à ajouter ici
+export const addOrder = createAsyncThunk("orders/add", async (order) => {
+
+  const newOrder = {
+    ...order,
+    statut: "en attente",
+    date: new Date().toISOString().slice(0, 10),
+  };
+  return (await api.post("/orders", newOrder)).data;
+});
+
+export const deleteOrder = createAsyncThunk("orders/delete", async (id) => {
+  await api.delete(`/orders/${id}`);
+  return id;
+});
 
 const ordersSlice = createSlice({
   name: "orders",
@@ -35,8 +48,19 @@ const ordersSlice = createSlice({
       })
       .addCase(updateOrderStatus.fulfilled, (s, a) => {
         s.list = s.list.map((o) => (o.id === a.payload.id ? a.payload : o));
+      })
+            .addCase(updateOrderStatus.fulfilled, (s, a) => {
+        s.list = s.list.map((o) => (o.id === a.payload.id ? a.payload : o));
+      })
+      .addCase(addOrder.fulfilled, (s, a) => {
+        s.list.push(a.payload);
+      })
+      .addCase(deleteOrder.fulfilled, (s, a) => {
+        s.list = s.list.filter((o) => o.id !== a.payload);
       });
+      
   },
 });
 
 export default ordersSlice.reducer;
+
