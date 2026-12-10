@@ -4,8 +4,10 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { addOrder } from "../features/orders/ordersSlice";
 import { clearCart } from "../features/cart/cartSlice";
+import { getErrorMessage } from "../api/errors";
 
 export default function CheckoutForm() {
+const [networkError, setNetworkError] = useState("");
 const dispatch = useDispatch();
   const items = useSelector((state) => state.cart.items);
 
@@ -61,7 +63,8 @@ const handleReset = () => {
   setErrors({});
   setValidated(false);
 };
-  const handleSubmit = async (e) => {
+  const handleSubmit  = async (e) => {
+    setNetworkError("");
   e.preventDefault();
 
   if (!validateForm()) return;
@@ -81,14 +84,17 @@ const handleReset = () => {
     handleReset();
     setValidated(true);
   } catch (error) {
-    console.error("Erreur lors de la commande :", error);
-  }
+  setNetworkError(getErrorMessage(error));
+}
 };
 
   return (
+    
     <div className="checkout-container">
       <h2>Finaliser ma commande</h2>
-
+{networkError && (
+  <p className="error-message">{networkError}</p>
+)}
       <form onSubmit={handleSubmit}>
         <div>
           <label>Nom complet</label>

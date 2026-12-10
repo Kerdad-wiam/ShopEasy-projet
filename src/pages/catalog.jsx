@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/products/productsSlice";
 import ProductGrid from "../components/ProductGrid";
+import { getErrorMessage } from "../api/errors";
 
 export default function Catalog() {
   const dispatch = useDispatch();
@@ -16,7 +17,9 @@ export default function Catalog() {
   }, [status, dispatch]);
 
   if (status === "loading") return <p>Chargement…</p>;
-  if (status === "failed") return <p>Erreur : {error}</p>;
+ if (status === "failed") {
+  return <p className="error-message">{getErrorMessage({ message: error })}</p>;
+}
 
   const categories = [
     { id: 1, nom: "Tablettes" },
