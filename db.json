@@ -1,160 +1,167 @@
-
 {
   "categories": [
-    { "id": 1, "nom": "Tablettes" },
-    { "id": 2, "nom": "Bonbons chocolatés" }
-  
+    {
+      "id": "1",
+      "nom": "Tablettes"
+    },
+    {
+      "id": "2",
+      "nom": "Bonbons chocolatés"
+    },
+    {
+      "nom": "coffrets",
+      "id": "LN1QPzGnvk8"
+    }
   ],
   "products": [
-  {
-    "id": 1,
-    "nom": "éclat rubis",
-    "description": "Chocolat noir 70%, ganache framboise et éclats d'or.",
-    "prix": 243,
-    "stock": 25,
-    "image": "./public/images/eclat rubis.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 2,
-    "nom": "dubai intense",
-    "description": "Chocolat au lait, crème pistache et kadaïf croustillant.",
-    "prix": 226,
-    "stock": 30,
-    "image": "./public/images/dubai intense.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 3,
-    "nom": "caramel signature",
-    "description": "Tablette marbrée, cœur caramel au beurre salé.",
-    "prix": 224,
-    "stock": 20,
-    "image": "./public/images/caramel signature.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 4,
-    "nom": "noir absolu & noisette",
-    "description": "Chocolat noir 85%, praliné noisette intense.",
-    "prix": 220,
-    "stock": 25,
-    "image": "./public/images/noir absolu noisette.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 5,
-    "nom": "orange confite & amande",
-    "description": "Chocolat noir 72%, zeste d'orange sanguine et marzipan.",
-    "prix": 225,
-    "stock": 20,
-    "image": "./public/images/orange confite amande.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 6,
-    "nom": "figue royale & miel",
-    "description": "Chocolat au lait, compotée de figue et miel sauvage.",
-    "prix": 227,
-    "stock": 15,
-    "image": "./public/images/figue royale miel.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 7,
-    "nom": "café arabica & cardamome",
-    "description": "Chocolat noir au lait, ganache espresso et cardamome.",
-    "prix": 224,
-    "stock": 20,
-    "image": "./public/images/café arabica cardamome.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 8,
-    "nom": "vanille & pécan",
-    "description": "Chocolat blond caramélisé, ganache vanillée de Madagascar.",
-    "prix": 226,
-    "stock": 20,
-    "image": "./public/images/vanille pécan.jpg",
-    "categoryId": 1
-  },
-  {
-    "id": 9,
-    "nom": "bonbons rubis & framboise",
-    "description": "Bonbons chocolat noir, ganache framboise et or 24 carats.",
-    "prix": 228,
-    "stock": 15,
-    "image": "./public/images/bonbons rubis & framboise.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 10,
-    "nom": "bonbons pistache royale",
-    "description": "Bonbons chocolat au lait, praliné pistache royal.",
-    "prix": 228,
-    "stock": 15,
-    "image": "./public/images/bonbons pistache royale.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 11,
-    "nom": "bonbons noir & noisette",
-    "description": "Bonbons chocolat noir 85%, gianduja noisette torréfiée.",
-    "prix": 228,
-    "stock": 20,
-    "image": "./public/images/bonbons noir & noisette.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 12,
-    "nom": "bonbons caramel & fleur de sel",
-    "description": "Bonbons chocolat marbré, cœur caramel au beurre salé.",
-    "prix": 228,
-    "stock": 15,
-    "image": "./public/images/bonbons caramel & fleur de sel.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 13,
-    "nom": "bonbons vanille bleue & tonka",
-    "description": "Bonbons chocolat noir 70%, praliné vanille et fève tonka.",
-    "prix": 229,
-    "stock": 15,
-    "image": "./public/images/bonbons vanille bleue & tonka.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 14,
-    "nom": "bonbons rose & litchi",
-    "description": "Bonbons chocolat rubis, ganache rose de Damas et litchi.",
-    "prix": 229,
-    "stock": 15,
-    "image": "./public/images/bonbons rose & litchi.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 15,
-    "nom": "bonbons yuzu & matcha",
-    "description": "Bonbons pyramide, ganache yuzu et matcha céramonié.",
-    "prix": 229,
-    "stock": 15,
-    "image": "./public/images/bonbons yuzu & matcha.jpg",
-    "categoryId": 2
-  },
-  {
-    "id": 16,
-    "nom": "bonbons passion & mangue",
-    "description": "Bonbons chocolat au lait, cœur caramel passion-mangue.",
-    "prix": 228,
-    "stock": 15,
-    "image": "./public/images/bonbons passion & mangue.jpg",
-    "categoryId": 2
-  }
-],
-
-"orders": [
     {
-      "id": 1,
+      "id": "1",
+      "nom": "éclat rubis",
+      "description": "Chocolat noir 70%, ganache framboise et éclats d'or.",
+      "prix": 243,
+      "stock": 25,
+      "image": "./public/images/eclat rubis.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "2",
+      "nom": "dubai intense",
+      "description": "Chocolat au lait, crème pistache et kadaïf croustillant.",
+      "prix": 226,
+      "stock": 30,
+      "image": "./public/images/dubai intense.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "3",
+      "nom": "caramel signature",
+      "description": "Tablette marbrée, cœur caramel au beurre salé.",
+      "prix": 224,
+      "stock": 20,
+      "image": "./public/images/caramel signature.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "4",
+      "nom": "noir absolu & noisette",
+      "description": "Chocolat noir 85%, praliné noisette intense.",
+      "prix": 220,
+      "stock": 25,
+      "image": "./public/images/noir absolu noisette.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "5",
+      "nom": "orange confite & amande",
+      "description": "Chocolat noir 72%, zeste d'orange sanguine et marzipan.",
+      "prix": 225,
+      "stock": 20,
+      "image": "./public/images/orange confite amande.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "6",
+      "nom": "figue royale & miel",
+      "description": "Chocolat au lait, compotée de figue et miel sauvage.",
+      "prix": 227,
+      "stock": 15,
+      "image": "./public/images/figue royale miel.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "7",
+      "nom": "café arabica & cardamome",
+      "description": "Chocolat noir au lait, ganache espresso et cardamome.",
+      "prix": 224,
+      "stock": 20,
+      "image": "./public/images/café arabica cardamome.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "8",
+      "nom": "vanille & pécan",
+      "description": "Chocolat blond caramélisé, ganache vanillée de Madagascar.",
+      "prix": 226,
+      "stock": 20,
+      "image": "./public/images/vanille pécan.jpg",
+      "categoryId": 1
+    },
+    {
+      "id": "9",
+      "nom": "bonbons rubis & framboise",
+      "description": "Bonbons chocolat noir, ganache framboise et or 24 carats.",
+      "prix": 228,
+      "stock": 15,
+      "image": "./public/images/bonbons rubis & framboise.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "10",
+      "nom": "bonbons pistache royale",
+      "description": "Bonbons chocolat au lait, praliné pistache royal.",
+      "prix": 228,
+      "stock": 15,
+      "image": "./public/images/bonbons pistache royale.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "11",
+      "nom": "bonbons noir & noisette",
+      "description": "Bonbons chocolat noir 85%, gianduja noisette torréfiée.",
+      "prix": 228,
+      "stock": 20,
+      "image": "./public/images/bonbons noir & noisette.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "12",
+      "nom": "bonbons caramel & fleur de sel",
+      "description": "Bonbons chocolat marbré, cœur caramel au beurre salé.",
+      "prix": 228,
+      "stock": 15,
+      "image": "./public/images/bonbons caramel & fleur de sel.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "13",
+      "nom": "bonbons vanille bleue & tonka",
+      "description": "Bonbons chocolat noir 70%, praliné vanille et fève tonka.",
+      "prix": 229,
+      "stock": 15,
+      "image": "./public/images/bonbons vanille bleue & tonka.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "14",
+      "nom": "bonbons rose & litchi",
+      "description": "Bonbons chocolat rubis, ganache rose de Damas et litchi.",
+      "prix": 229,
+      "stock": 15,
+      "image": "./public/images/bonbons rose & litchi.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "15",
+      "nom": "bonbons yuzu & matcha",
+      "description": "Bonbons pyramide, ganache yuzu et matcha céramonié.",
+      "prix": 229,
+      "stock": 15,
+      "image": "./public/images/bonbons yuzu & matcha.jpg",
+      "categoryId": 2
+    },
+    {
+      "id": "16",
+      "nom": "bonbons passion & mangue",
+      "description": "Bonbons chocolat au lait, cœur caramel passion-mangue.",
+      "prix": 228,
+      "stock": 15,
+      "image": "./public/images/bonbons passion & mangue.jpg",
+      "categoryId": 2
+    }
+  ],
+  "orders": [
+    {
+      "id": "1",
       "client": "Salma Benjelloun",
       "adresse": "12 rue Ibn Sina, Maarif, Casablanca",
       "lignes": [
@@ -176,7 +183,7 @@
       "date": "2026-12-09T10:15:00"
     },
     {
-      "id": 2,
+      "id": "2",
       "client": "Youssef El Amrani",
       "adresse": "45 avenue Hassan II, Rabat",
       "lignes": [
@@ -192,7 +199,7 @@
       "date": "2026-12-08T18:40:00"
     },
     {
-      "id": 3,
+      "id": "3",
       "client": "Imane Tazi",
       "adresse": "8 rue des Orangers, Gauthier, Casablanca",
       "lignes": [
@@ -220,7 +227,7 @@
       "date": "2026-12-07T09:20:00"
     },
     {
-      "id": 4,
+      "id": "4",
       "client": "Omar Alaoui",
       "adresse": "27 boulevard Zerktouni, Casablanca",
       "lignes": [
@@ -236,7 +243,7 @@
       "date": "2026-12-05T14:05:00"
     },
     {
-      "id": 5,
+      "id": "5",
       "client": "Khadija Bennani",
       "adresse": "3 résidence Les Jasmins, Agdal, Rabat",
       "lignes": [
@@ -258,7 +265,7 @@
       "date": "2026-12-04T11:30:00"
     },
     {
-      "id": 6,
+      "id": "6",
       "client": "Mehdi Chraibi",
       "adresse": "19 rue Moulay Youssef, Marrakech",
       "lignes": [
@@ -286,7 +293,7 @@
       "date": "2026-12-06T16:50:00"
     },
     {
-      "id": 7,
+      "id": "7",
       "client": "Hajar Lahlou",
       "adresse": "60 avenue Mohammed V, Tanger",
       "lignes": [
@@ -302,7 +309,7 @@
       "date": "2026-12-09T08:05:00"
     },
     {
-      "id": 8,
+      "id": "8",
       "client": "Anas Fassi",
       "adresse": "14 rue Allal Ben Abdellah, Fès",
       "lignes": [
@@ -330,7 +337,7 @@
       "date": "2026-12-02T13:10:00"
     },
     {
-      "id": 9,
+      "id": "9",
       "client": "Nada Kettani",
       "adresse": "22 rue Tahar Sebti, Racine, Casablanca",
       "lignes": [
@@ -358,7 +365,7 @@
       "date": "2026-12-08T10:45:00"
     },
     {
-      "id": 10,
+      "id": "10",
       "client": "Reda Berrada",
       "adresse": "5 avenue des FAR, Agadir",
       "lignes": [
@@ -385,5 +392,6 @@
       "statut": "en attente",
       "date": "2026-12-09T12:00:00"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
