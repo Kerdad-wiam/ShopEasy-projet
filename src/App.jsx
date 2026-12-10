@@ -6,12 +6,14 @@ import AdminProducts from "./pages/admin/AdminProducts";
 import AdminCategories from "./pages/admin/AdminCategories";
 import AdminProductForm from "./pages/admin/AdminProductForm";
 import AdminOrders from "./pages/admin/AdminOrders";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProductDetails from "./pages/ProductDetails";
 import { useState } from "react";
 import CartDrawer from "./components/cartDrawer";
 import CheckoutForm from "./pages/CheckoutForm";
 import MesCommandes from "./pages/MesCommandes";
+
 export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   return (
@@ -34,7 +36,7 @@ export default function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<p>Tableau de bord (à venir)</p>} />
+          <Route index element={<AdminDashboard />} />
           <Route path="produits" element={<AdminProducts />} />
           <Route path="produits/ajout" element={<AdminProductForm />} />
           <Route path="produits/:id/edit" element={<AdminProductForm />} />
