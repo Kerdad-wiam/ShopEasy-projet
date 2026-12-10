@@ -17,9 +17,6 @@ function AdminLayout() {
                 </button>
 
                 <NavLink to="/" className="admin-back">← Retour à la boutique</NavLink>
-
-
-                <NavLink to="/" className="admin-back">← Retour à la boutique</NavLink>
             </aside>
 
             <main className="admin-content">
