@@ -26,11 +26,10 @@ function OrderTable({ orders }) {
         {orders.map((o) => (
           <tr key={o.id}>
             <td>{o.id}</td>
-            <td>{o.nom}</td>
+            <td>{o.client || o.nom}</td>
             <td>{o.date}</td>
-            <td>{o.lignes?.length ?? 0}</td>
+            <td>{(o.lignes || o.items || []).length}</td>
             <td>{o.total} DH</td>
-
             <td>
               <select
                 value={o.statut}
