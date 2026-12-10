@@ -397,19 +397,13 @@
           "id": "1",
           "nom": "éclat rubis",
           "prix": 243,
-          "quantite": 2
-        },
-        {
-          "id": "16",
-          "nom": "bonbons passion & mangue",
-          "prix": 228,
           "quantite": 1
         }
       ],
-      "total": 714,
+      "total": 243,
       "statut": "en attente",
       "date": "2026-12-10",
-      "id": "nm8GJT5vCKU"
+      "id": "It_lKRA0lKk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux";
 import { addOrder } from "../features/orders/ordersSlice";
 import { clearCart } from "../features/cart/cartSlice";
 import { getErrorMessage } from "../api/errors";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 export default function CheckoutForm() {
 const [networkError, setNetworkError] = useState("");
@@ -16,7 +17,7 @@ const dispatch = useDispatch();
     telephone: "",
     adresse: "",
   });
-
+const [clientName, setClientName] = useLocalStorage("clientName", "");
   const [errors, setErrors] = useState({});
   const [validated, setValidated] = useState(false);
 
@@ -53,6 +54,7 @@ const dispatch = useDispatch();
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+
 const handleReset = () => {
   setForm({
     nom: "",
@@ -79,7 +81,7 @@ const handleReset = () => {
         total: total,
       })
     ).unwrap();
-
+setClientName(form.nom);
     dispatch(clearCart());
     handleReset();
     setValidated(true);
