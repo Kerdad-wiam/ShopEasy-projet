@@ -10,7 +10,7 @@ export default function CategoryForm({ category, onSubmit, onCancel }) {
     inputRef.current?.focus();
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit =async(e) => {
     e.preventDefault();
     const valeur = nom.trim();
 
@@ -19,9 +19,12 @@ export default function CategoryForm({ category, onSubmit, onCancel }) {
       return;
     }
 
-    onSubmit({ ...category, nom: valeur });
-    setNom("");
-    setErreur("");
+    const success = await onSubmit({ ...category, nom: valeur });
+
+if (success) {
+  setNom("");
+  setErreur("");
+}
   };
 
   return (

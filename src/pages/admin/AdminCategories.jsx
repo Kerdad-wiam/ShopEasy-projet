@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { getErrorMessage } from "../../api/errors";
 import {
   fetchCategories,
   addCategory,
@@ -12,18 +13,28 @@ function AdminCategories() {
   const dispatch = useDispatch();
   const { list: categories, status, error } = useSelector((s) => s.categories);
   const [editing, setEditing] = useState(null);
+  const [submitError, setSubmitError] = useState(null);
 
   useEffect(() => {
     dispatch(fetchCategories());
   }, [dispatch]);
 
-  const handleSubmit = (category) => {
-    if (category.id) {
-      dispatch(updateCategory(category));
-    } else {
-      dispatch(addCategory(category));
+  const handleSubmit = async (category) => {
+    setSubmitError(null);
+
+    try {
+      if (category.id) {
+        await dispatch(updateCategory(category)).unwrap();
+      } else {
+        await dispatch(addCategory(category)).unwrap();
+      }
+
+      setEditing(null);
+      return true;
+    } catch (err) {
+      setSubmitError(getErrorMessage(err));
+      return false;
     }
-    setEditing(null);
   };
 
   const handleDelete = (c) => {
@@ -33,13 +44,16 @@ function AdminCategories() {
   };
 
   if (status === "loading") return <p>Chargement...</p>;
-  if (status === "failed") return <p>Erreur réseau : {error}</p>;
 
   return (
     <div>
       <h1>Catégories</h1>
+      {(status === "failed" || submitError) && (
+        <p style={{ color: "red" }}>
+          Erreur réseau : {submitError || error}
+        </p>
+      )}
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
 
       <CategoryForm
         key={editing ? editing.id : "new"}
