@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../../api/axios";
 import { getErrorMessage } from "../../api/errors";
 
+
 // GET /products
 export const fetchProducts = createAsyncThunk(
   "products/fetch",
