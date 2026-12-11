@@ -1,11 +1,13 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts , deleteProduct} from "../../features/products/productsSlice";
+import { fetchProducts, deleteProduct } from "../../features/products/productsSlice";
 import { fetchCategories } from "../../features/orders/categories/categoriesSlice";
 import { Link } from "react-router-dom";
+import useConfirm from "../../hooks/useConfirm";
 
 function AdminProducts() {
   const dispatch = useDispatch();
+  const { target, ask, cancel, confirm } = useConfirm();
   const { list: products, status, error } = useSelector(s => s.products);
   const categories = useSelector(s => s.categories.list);
 
@@ -23,6 +25,26 @@ function AdminProducts() {
   return (
     <div>
       <h1>Chocolats</h1>
+      {target && (
+        <div>
+          <p>
+            Voulez-vous vraiment supprimer « {target.nom} » ?
+          </p>
+
+          <button
+            onClick={() => {
+              const product = confirm();
+              if (product) dispatch(deleteProduct(product.id));
+            }}
+          >
+            Confirmer
+          </button>
+
+          <button onClick={cancel}>
+            Annuler
+          </button>
+        </div>
+      )}
       {error && status !== "failed" && <p className="text-danger">Erreur : {error}</p>}
       <Link to="/admin/produits/ajout">+ Ajouter un produit</Link>
       <table className="admin-table">
@@ -41,13 +63,8 @@ function AdminProducts() {
               <td>{p.stock}</td>
               <td>
                 <Link to={`/admin/produits/${p.id}/edit`}>Modifier</Link>{" "}
-                <button
-                  onClick={() => {
-                    if (window.confirm(`Supprimer « ${p.nom} » ?`)) {
-                      dispatch(deleteProduct(p.id));
-                    }
-                  }}
-                >Supprimer
+                <button onClick={() => ask(p)}>
+                  Supprimer
                 </button>
               </td>
             </tr>

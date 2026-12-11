@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getErrorMessage } from "../../api/errors";
+import useConfirm from "../../hooks/useConfirm";
 import {
   fetchCategories,
   addCategory,
@@ -11,6 +12,7 @@ import CategoryForm from "../../components/CategoryForm";
 
 function AdminCategories() {
   const dispatch = useDispatch();
+  const { target, ask, cancel, confirm } = useConfirm();
   const { list: categories, status, error } = useSelector((s) => s.categories);
   const [editing, setEditing] = useState(null);
   const [submitError, setSubmitError] = useState(null);
@@ -38,9 +40,7 @@ function AdminCategories() {
   };
 
   const handleDelete = (c) => {
-    if (window.confirm(`Supprimer la catégorie « ${c.nom} » ?`)) {
-      dispatch(deleteCategory(c.id));
-    }
+    ask(c);
   };
 
   if (status === "loading") return <p>Chargement...</p>;
@@ -48,6 +48,26 @@ function AdminCategories() {
   return (
     <div>
       <h1>Catégories</h1>
+      {target && (
+        <div>
+          <p>
+            Êtes-vous sûre de vouloir supprimer la catégorie « {target.nom} » ?
+          </p>
+
+          <button
+            onClick={() => {
+              const category = confirm();
+              if (category) dispatch(deleteCategory(category.id));
+            }}
+          >
+            Confirmer
+          </button>
+
+          <button onClick={cancel}>
+            Annuler
+          </button>
+        </div>
+      )}
       {(status === "failed" || submitError) && (
         <p style={{ color: "red" }}>
           Erreur réseau : {submitError || error}

@@ -8,7 +8,11 @@ function AdminLayout() {
     return (
         <div className="admin-layout">
             <aside className="admin-sidebar">
-                <h2 className="admin-logo">Veloura</h2>
+                <img
+                    src="/images/logo.png"
+                    alt="Veloura"
+                    className="admin-logo"
+                />
                 <p className="admin-subtitle">Espace admin</p>
 
                 <AdminNav />
