@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { addOrder } from "../features/orders/ordersSlice";
 import { clearCart } from "../features/cart/cartSlice";
 import { getErrorMessage } from "../api/errors";
-import useLocalStorage from "../products/hooks/useLocalStorage";
+import useLocalStorage from "../features/products/hooks/useLocalStorage";
 
 export default function CheckoutForm() {
 const [networkError, setNetworkError] = useState("");
