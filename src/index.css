@@ -247,6 +247,7 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
 .stat-card h2{font-size:1.7rem;margin:.45rem 0 .15rem;white-space:nowrap}
 .stat-card p{font-size:.75rem;color:var(--text-muted);opacity:1}
 
+
 .login-container {
   min-height: 85vh;
   display: flex;
@@ -281,7 +282,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   margin-bottom: 8px;
   font-size: 14px;
 }
-
 .login-form input {
   width: 100%;
   padding: 13px 15px;
@@ -300,7 +300,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   border-color: #c9a227;
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
 }
-
 .login-form button {
   width: 100%;
   padding: 14px;
@@ -320,8 +319,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(62, 31, 20, 0.2);
 }
-
-
 .login-error {
   color: #b42318;
   background: #fde8e7;
@@ -348,7 +345,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   color: #6b1e2e;
   text-decoration: underline;
 }
-
 @media (max-width: 480px) {
   .login-container {
     padding: 25px 15px;
@@ -361,53 +357,4 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   .login-form h2 {
     font-size: 24px;
   }
-}
-[data-theme="dark"] .login-container {
-  background: #1a1513;
-}
-
-[data-theme="dark"] .login-form {
-  background: #2b211d;
-  border-color: #49352c;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-}
-
-[data-theme="dark"] .login-form h2 {
-  color: #f6ebdd;
-}
-
-[data-theme="dark"] .login-form label {
-  color: #ead8c6;
-}
-
-[data-theme="dark"] .login-form input {
-  background: #1e1916;
-  color: #fffaf4;
-  border-color: #594438;
-}
-
-[data-theme="dark"] .login-form input::placeholder {
-  color: #a99587;
-}
-
-[data-theme="dark"] .login-form input:focus {
-  border-color: #c9a227;
-  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
-}
-
-[data-theme="dark"] .login-form p {
-  color: #d1bdae;
-}
-
-[data-theme="dark"] .login-form a {
-  color: #e0bd55;
-}
-
-[data-theme="dark"] .login-form a:hover {
-  color: #f6d77c;
-}
-
-[data-theme="dark"] .login-error {
-  background: #492522;
-  color: #ffb4ab;
 }
