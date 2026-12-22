@@ -175,7 +175,7 @@
         }
       ],
       "total": 220,
-      "statut": "en attente",
+      "statut": "livrée",
       "date": "2026-12-09T10:15:00"
     },
     {
@@ -421,7 +421,24 @@
       "statut": "en attente",
       "date": "2026-12-10",
       "id": "Xs8tk4OQe8g"
+    },
+    {
+      "client": "wiam kerdad",
+      "telephone": "0663176026",
+      "adresse": "0000",
+      "lignes": [
+        {
+          "id": "3",
+          "nom": "caramel signature",
+          "prix": 224,
+          "quantite": 1
+        }
+      ],
+      "total": 224,
+      "statut": "en attente",
+      "date": "2026-12-22",
+      "id": "OjA5cX57PTA"
     }
-  ]
-
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
