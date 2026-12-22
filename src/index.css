@@ -358,3 +358,52 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
     font-size: 24px;
   }
 }
+[data-theme="dark"] .login-container {
+  background: #1a1513;
+}
+
+[data-theme="dark"] .login-form {
+  background: #2b211d;
+  border-color: #49352c;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .login-form h2 {
+  color: #f6ebdd;
+}
+
+[data-theme="dark"] .login-form label {
+  color: #ead8c6;
+}
+
+[data-theme="dark"] .login-form input {
+  background: #1e1916;
+  color: #fffaf4;
+  border-color: #594438;
+}
+
+[data-theme="dark"] .login-form input::placeholder {
+  color: #a99587;
+}
+
+[data-theme="dark"] .login-form input:focus {
+  border-color: #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+}
+
+[data-theme="dark"] .login-form p {
+  color: #d1bdae;
+}
+
+[data-theme="dark"] .login-form a {
+  color: #e0bd55;
+}
+
+[data-theme="dark"] .login-form a:hover {
+  color: #f6d77c;
+}
+
+[data-theme="dark"] .login-error {
+  background: #492522;
+  color: #ffb4ab;
+}
