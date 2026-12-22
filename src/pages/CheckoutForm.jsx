@@ -8,8 +8,8 @@ import { getErrorMessage } from "../api/errors";
 import useLocalStorage from "../hooks/useLocalStorage";
 
 export default function CheckoutForm() {
-const [networkError, setNetworkError] = useState("");
-const dispatch = useDispatch();
+  const [networkError, setNetworkError] = useState("");
+  const dispatch = useDispatch();
   const items = useSelector((state) => state.cart.items);
 
   const [form, setForm] = useState({
@@ -17,7 +17,7 @@ const dispatch = useDispatch();
     telephone: "",
     adresse: "",
   });
-const [clientName, setClientName] = useLocalStorage("clientName", "");
+  const [clientName, setClientName] = useLocalStorage("clientName", "");
   const [errors, setErrors] = useState({});
   const [validated, setValidated] = useState(false);
 
@@ -55,48 +55,48 @@ const [clientName, setClientName] = useLocalStorage("clientName", "");
     return Object.keys(newErrors).length === 0;
   };
 
-const handleReset = () => {
-  setForm({
-    nom: "",
-    telephone: "",
-    adresse: "",
-  });
+  const handleReset = () => {
+    setForm({
+      nom: "",
+      telephone: "",
+      adresse: "",
+    });
 
-  setErrors({});
-  setValidated(false);
-};
-  const handleSubmit  = async (e) => {
+    setErrors({});
+    setValidated(false);
+  };
+  const handleSubmit = async (e) => {
     setNetworkError("");
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!validateForm()) return;
+    if (!validateForm()) return;
 
-  try {
-    await dispatch(
-     addOrder({
-  client: form.nom,
-  telephone: form.telephone,
-  adresse: form.adresse,
-  lignes: items,
-  total: total,
-})
-    ).unwrap();
-setClientName(form.nom);
-    dispatch(clearCart());
-    handleReset();
-    setValidated(true);
-  } catch (error) {
-  setNetworkError(getErrorMessage(error));
-}
-};
+    try {
+      await dispatch(
+        addOrder({
+          client: form.nom,
+          telephone: form.telephone,
+          adresse: form.adresse,
+          lignes: items,
+          total: total,
+        })
+      ).unwrap();
+      setClientName(form.nom);
+      dispatch(clearCart());
+      handleReset();
+      setValidated(true);
+    } catch (error) {
+      setNetworkError(getErrorMessage(error));
+    }
+  };
 
   return (
-    
+
     <div className="checkout-container">
       <h2>Finaliser ma commande</h2>
-{networkError && (
-  <p className="error-message">{networkError}</p>
-)}
+      {networkError && (
+        <p className="error-message">{networkError}</p>
+      )}
       <form onSubmit={handleSubmit}>
         <div>
           <label>Nom complet</label>
