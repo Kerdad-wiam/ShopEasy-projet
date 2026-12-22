@@ -8,7 +8,7 @@ function AdminLayout() {
     return (
         <div className="admin-layout">
             <aside className="admin-sidebar">
-                <img
+                <img style={{"width":"50px" , "height":"50px"}}
                     src="/images/logo.png"
                     alt="Veloura"
                     className="admin-logo"
