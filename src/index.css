@@ -248,7 +248,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
 .stat-card p{font-size:.75rem;color:var(--text-muted);opacity:1}
 
 
-<<<<<<< HEAD
 .login-container{min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(circle at top,var(--accent-soft),transparent 55%),var(--bg)}
 .login-form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:.9rem;padding:2.25rem;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
 .login-form h2{text-align:center;margin:0 0 .5rem;color:var(--accent);letter-spacing:.08em}
@@ -257,8 +256,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
 .login-form button{border-radius:999px;padding:.9rem;margin-top:.4rem;background:var(--burgundy);border-color:var(--burgundy);color:var(--on-burgundy)}
 .login-form button:hover{background:var(--burgundy-hover);border-color:var(--burgundy-hover)}
 .login-error{color:var(--danger);font-size:.82rem;text-align:center;margin:0;padding:.6rem;border-radius:12px;background:color-mix(in srgb,var(--danger) 10%,transparent);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent)}
-=======
->>>>>>> 0ebfa63aca487ca825c31f1cbe4868bceabe81f9
 .login-container {
   min-height: 85vh;
   display: flex;
@@ -368,7 +365,6 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   .login-form h2 {
     font-size: 24px;
   }
-<<<<<<< HEAD
 }
 [data-theme="dark"] .login-container {
   background: #1a1513;
@@ -419,6 +415,3 @@ label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-tr
   background: #492522;
   color: #ffb4ab;
 }
-=======
-}
->>>>>>> 0ebfa63aca487ca825c31f1cbe4868bceabe81f9

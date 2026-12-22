@@ -9,8 +9,21 @@ export const fetchOrders = createAsyncThunk(
 
 export const updateOrderStatus = createAsyncThunk(
   "orders/updateStatus",
-  async ({ id, statut }) =>
-    (await api.patch(`/orders/${id}`, { statut })).data
+  async ({ id, statut }) => {
+    const order = (await api.get(`/orders/${id}`)).data;
+
+    if (statut === "expédiée" && !order.stockDecrete) {
+      for (const ligne of order.lignes || []) {
+        const product = (await api.get(`/products/${ligne.id}`)).data;
+        await api.patch(`/products/${ligne.id}`, {
+          stock: Math.max(0, Number(product.stock) - Number(ligne.quantite)),
+        });
+      }
+      return (await api.patch(`/orders/${id}`, { statut, stockDecrete: true })).data;
+    }
+
+    return (await api.patch(`/orders/${id}`, { statut })).data;
+  }
 );
 
 export const addOrder = createAsyncThunk("orders/add", async (order) => {

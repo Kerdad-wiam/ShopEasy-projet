@@ -15,7 +15,7 @@
       "nom": "éclat rubis",
       "description": "Chocolat noir 70%, ganache framboise et éclats d'or.",
       "prix": 243,
-      "stock": 25,
+      "stock": 9,
       "image": "/images/produit-eclat-rubis.jpg",
       "categoryId": 1
     },
@@ -87,7 +87,7 @@
       "nom": "bonbons rubis & framboise",
       "description": "Bonbons chocolat noir, ganache framboise et or 24 carats.",
       "prix": 228,
-      "stock": 15,
+      "stock": 14,
       "image": "/images/produit-bonbons-rubis-framboise.jpg",
       "categoryId": 2
     },
@@ -175,8 +175,9 @@
         }
       ],
       "total": 220,
-      "statut": "livrée",
-      "date": "2026-12-09T10:15:00"
+      "statut": "expédiée",
+      "date": "2026-12-09T10:15:00",
+      "stockDecrete": true
     },
     {
       "id": "2",
@@ -438,6 +439,43 @@
       "statut": "en attente",
       "date": "2026-12-22",
       "id": "OjA5cX57PTA"
+    },
+    {
+      "client": "Alaa masoudi",
+      "telephone": "0658611377",
+      "adresse": "...",
+      "lignes": [
+        {
+          "id": "1",
+          "nom": "éclat rubis",
+          "prix": 243,
+          "quantite": 4
+        }
+      ],
+      "total": 972,
+      "statut": "expédiée",
+      "date": "2026-12-22",
+      "id": "xKJecN-jtok",
+      "stockDecrete": true
+    },
+    {
+      "client": "Safae FARDOUS",
+      "telephone": "0658611377",
+      "adresse": "-",
+      "lignes": [
+        {
+          "id": "1",
+          "nom": "éclat rubis",
+          "prix": 243,
+          "quantite": 4
+        }
+      ],
+      "total": 972,
+      "statut": "expédiée",
+      "date": "2026-12-22",
+      "id": "2-LLrSe5PtE",
+      "stockDecrete": true
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
