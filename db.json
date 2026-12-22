@@ -439,6 +439,5 @@
       "date": "2026-12-22",
       "id": "OjA5cX57PTA"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
