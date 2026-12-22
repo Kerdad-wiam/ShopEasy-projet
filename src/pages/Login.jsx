@@ -1,5 +1,6 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -10,6 +11,7 @@ export default function Login() {
 
   const handleLogin = (e) => {
     e.preventDefault();
+    setError("");
 
     if (
       email === "admin@shopeasy.com" &&
@@ -24,6 +26,7 @@ export default function Login() {
       password === "client123"
     ) {
       localStorage.setItem("role", "client");
+      window.dispatchEvent(new Event("auth-change"));
       navigate("/");
     } 
     else {
@@ -55,6 +58,11 @@ export default function Login() {
         {error && <p className="login-error">{error}</p>}
 
         <button type="submit">Se connecter</button>
+
+        <p>
+          Vous n'avez pas de compte ?
+          <Link to="/signup"> Créer un compte</Link>
+        </p>
       </form>
     </div>
   );
