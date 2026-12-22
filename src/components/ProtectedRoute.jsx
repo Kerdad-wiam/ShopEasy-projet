@@ -1,11 +1,11 @@
 import { Navigate } from "react-router-dom";
 
 function ProtectedRoute({ children }) {
-  const isAdmin = localStorage.getItem("role") === "admin";
+  const role = localStorage.getItem("role");
 
-  if (!isAdmin) {
+  if (role !== "admin") {
     // Machi admin → rje3 l lcatalogue
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   return children;

@@ -13,6 +13,7 @@ import { useState } from "react";
 import CartDrawer from "./components/cartDrawer";
 import CheckoutForm from "./pages/CheckoutForm";
 import MesCommandes from "./pages/MesCommandes";
+import Login from "./pages/Login";
 
 export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -20,6 +21,7 @@ export default function App() {
     <>
       <Header onCartClick={() => setIsCartOpen(true)} />
       <Routes>
+        <Route path="/login" element={<Login />} />
         <Route path="/mes-commandes" element={<MesCommandes />} />
         <Route path="/commande" element={<CheckoutForm />} />
         <Route path="/" element={<Catalog />} />
