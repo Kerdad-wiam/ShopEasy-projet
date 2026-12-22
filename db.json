@@ -422,6 +422,6 @@
       "date": "2026-12-10",
       "id": "Xs8tk4OQe8g"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
+
 }

@@ -6,10 +6,13 @@ import { selectCartCount } from "../features/cart/cartSlice";
 
 export default function Header({ onCartClick }) {
   const count = useSelector(selectCartCount);
-const { theme, toggleTheme } = useContext(ThemeContext);
+  const { theme, toggleTheme } = useContext(ThemeContext);
   return (
     <header className="header">
-      <Link to="/" className="logo">Veloura</Link>
+
+      <Link to="/" className="logo">
+        <img src="/public/images/logo.png" alt="Veloura" />
+      </Link>
 
       <nav className="nav">
         <NavLink to="/">Accueil</NavLink>
@@ -18,8 +21,8 @@ const { theme, toggleTheme } = useContext(ThemeContext);
 
       <div className="header-actions">
         {<button className="icon-btn" onClick={toggleTheme}>
-  {theme === "light" ? "🌙" : "☀️"}
-</button>}
+          {theme === "light" ? "🌙" : "☀️"}
+        </button>}
         <button className="icon-btn" onClick={onCartClick}>
           panier ({count})
         </button>
