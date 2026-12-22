@@ -174,9 +174,12 @@ function ProductFormInner({ product }) {
 
             {submitError && <p className="text-danger">Erreur : {submitError}</p>}
 
-            <button type="submit">{isEdit ? "Modifier" : "Ajouter"}</button>
+            <div className="form-actions">
+                <button type="submit">{isEdit ? "Modifier" : "Ajouter"}</button>
             <button type="button" onClick={handleReset}>Réinitialiser</button>
             <button type="button" onClick={() => navigate("/admin/produits")}>Annuler</button>
+            </div>
+
         </form>
     );
 }

@@ -16,6 +16,7 @@ export default function Login() {
       password === "admin123"
     ) {
       localStorage.setItem("role", "admin");
+      window.dispatchEvent(new Event("auth-change"));
       navigate("/admin");
     } 
     else if (
