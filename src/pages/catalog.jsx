@@ -17,9 +17,9 @@ export default function Catalog() {
   }, [status, dispatch]);
 
   if (status === "loading") return <p>Chargement…</p>;
- if (status === "failed") {
-  return <p className="error-message">{getErrorMessage({ message: error })}</p>;
-}
+  if (status === "failed") {
+    return <p className="error-message">{getErrorMessage({ message: error })}</p>;
+  }
 
   const categories = [
     { id: 1, nom: "Tablettes" },
@@ -39,6 +39,15 @@ export default function Catalog() {
 
   return (
     <section>
+      <div className="catalog-hero">
+        <img className="hero-light" src="/images/hero-light.jpg" alt="Veloura Chocolaterie" />
+        <img className="hero-dark" src="/images/hero-dark.jpg" alt="Veloura Chocolaterie" />
+        <div className="catalog-hero-texte">
+          
+          <h2>Le Goût du Bonheur</h2>
+          <p>Des Chocolats artisanaux, créés avec passion.</p>
+        </div>
+      </div>
       <p className="eyebrow">Collection exclusive</p>
       <h2 className="section-title">Nos Créations</h2>
 
